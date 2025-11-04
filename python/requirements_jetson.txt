@@ -1,0 +1,8 @@
+Flask
+numpy
+requests
+# Jetson建议用apt安装opencv和pycuda:
+# sudo apt install python3-opencv python3-pycuda
+# 如需cupy（Jetson官方支持）：
+# pip install cupy-cuda11x  # x为你的CUDA版本
+# torch建议用NVIDIA官方wheel包安装 

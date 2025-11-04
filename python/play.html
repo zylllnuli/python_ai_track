@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <title>MJPEG 视频流播放</title>
+    <style>
+        body { text-align: center; background: #222; color: #fff; }
+        img { border: 4px solid #09f; margin-top: 40px; max-width: 90vw; max-height: 80vh; }
+        select { font-size: 1.2em; margin-top: 30px; }
+    </style>
+</head>
+<body>
+    <h1>MJPEG 视频流播放</h1>
+    <label for="channel">选择通道：</label>
+    <select id="channel"></select>
+    <br>
+    <img id="video" src="" alt="视频流加载中...">
+    <script>
+        const img = document.getElementById('video');
+        const select = document.getElementById('channel');
+
+        function updateStream() {
+            if (select.value) {
+                img.src = 'http://127.0.0.1:5001/video_stream?tongdao_id=' + select.value;
+            }
+        }
+
+        // 动态加载通道列表
+        fetch('http://127.0.0.1:5001/list_channels')
+            .then(res => res.json())
+            .then(list => {
+                select.innerHTML = '';
+                list.forEach(ch => {
+                    const opt = document.createElement('option');
+                    opt.value = ch.id;
+                    opt.textContent = '通道 ' + ch.id;
+                    select.appendChild(opt);
+                });
+                updateStream();
+            });
+
+        select.addEventListener('change', updateStream);
+    </script>
+    <p>如果无法播放，请检查服务是否启动，通道ID是否正确。</p>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Flask
+opencv-python
+numpy
+requests
+scipy
+lap
+cython_bbox
+# tensorrt建议用NVIDIA官方whl包安装
+# pycuda建议用apt或官方whl安装
+# ultralytics  # 如需导出onnx模型 
